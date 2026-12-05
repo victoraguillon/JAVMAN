@@ -1,0 +1,15 @@
+# Compilados
+out/
+*.class
+
+# Datos generados
+datos/puntajes.dat
+
+# Temporales
+fuentes.txt
+*.tmp
+
+# Editores
+.idea/
+.vscode/
+*.iml
