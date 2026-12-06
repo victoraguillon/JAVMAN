@@ -8,7 +8,7 @@ Arcade de laberinto desarrollado en Java con Swing, inspirado en los clásicos d
 
 JAVMAN es un juego arcade donde el jugador recorre un laberinto comiendo todos los puntos mientras escapa de cuatro fantasmas. Cada fantasma tiene una personalidad distinta de persecución. Al comer una píldora de poder, los fantasmas se vuelven vulnerables durante unos segundos.
 
-Incluye varios niveles, sistema de vidas, frutas de bonificación y una tabla de mejores puntajes guardada en un archivo binario.
+Incluye varios niveles, sistema de vidas, frutas de bonificación, efectos de sonido sintetizados por código y una tabla de mejores puntajes guardada en un archivo binario.
 
 ## Controles
 
@@ -16,6 +16,7 @@ Incluye varios niveles, sistema de vidas, frutas de bonificación y una tabla de
 | --- | --- |
 | Flechas o WASD | Mover a JAVMAN |
 | P | Pausar o reanudar |
+| M | Silenciar o activar el sonido |
 | Esc | Volver al menú |
 | Enter | Confirmar en los menús |
 
@@ -63,4 +64,4 @@ La tabla de los 10 mejores puntajes se guarda en `datos/puntajes.dat` en formato
 
 ## Estado
 
-Estructura inicial del proyecto. La implementación se agrega en las siguientes fases.
+Implementación completa del juego: menú animado, laberinto, fantasmas, niveles, frutas, sonido y ranking binario.
