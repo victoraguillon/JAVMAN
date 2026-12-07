@@ -1,5 +1,8 @@
 package javman.app;
 
+import java.awt.GraphicsEnvironment;
+import java.awt.Rectangle;
+
 public final class Config {
 
     private Config() {
@@ -9,12 +12,31 @@ public final class Config {
     public static final int COLUMNAS = 28;
     public static final int FILAS = 31;
 
-    public static final int ESCALA = 3;
     public static final int ANCHO_LOGICO = 224;
     public static final int ALTO_LOGICO = 288;
     public static final int OFFSET_Y = 24;
+
+    /**
+     * Escala entera del lienzo. Se ajusta sola para que la ventana completa
+     * entre en la pantalla, evitando que los botones inferiores queden fuera
+     * del escritorio en monitores bajos.
+     */
+    public static final int ESCALA = calcularEscala();
+
     public static final int ANCHO_VENTANA = ANCHO_LOGICO * ESCALA;
     public static final int ALTO_VENTANA = ALTO_LOGICO * ESCALA;
+
+    private static int calcularEscala() {
+        try {
+            Rectangle area = GraphicsEnvironment.getLocalGraphicsEnvironment()
+                    .getMaximumWindowBounds();
+            int vertical = (area.height - 48) / ALTO_LOGICO;
+            int horizontal = (area.width - 48) / ANCHO_LOGICO;
+            return Math.max(1, Math.min(3, Math.min(vertical, horizontal)));
+        } catch (RuntimeException ex) {
+            return 3;
+        }
+    }
 
     public static final double VELOCIDAD_BASE = 78.0;
     public static final double VELOCIDAD_PACMAN = 0.80;

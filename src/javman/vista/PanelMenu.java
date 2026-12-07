@@ -268,7 +268,8 @@ public class PanelMenu extends JPanel {
     }
 
     private void dibujarDesfile(Graphics2D g2) {
-        int base = getHeight() - 118;
+        int base = getHeight() - Math.max(70,
+                Math.round(getHeight() * 0.137f));
         double recorrido = getWidth() + 300.0;
         double x = (tiempo * 62.0) % recorrido - 150.0;
         double bobbing = Math.sin(tiempo * 4.0) * 3.0;
