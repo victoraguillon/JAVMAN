@@ -6,9 +6,14 @@ import javman.app.Config;
 
 public class Juego {
 
+    public enum Evento {
+        INICIO, PUNTO, POWER, FANTASMA, FRUTA, MUERTE, NIVEL, VIDA_EXTRA
+    }
+
     private final Tablero tablero;
     private final JavMan javman;
     private final List<Fantasma> fantasmas;
+    private final List<Evento> eventos = new ArrayList<>();
 
     private EstadoJuego estado;
     private int puntaje;
@@ -52,11 +57,13 @@ public class Juego {
         vidaExtraEntregada = false;
         gameOverPendiente = false;
         nivelPendiente = false;
+        eventos.clear();
         tablero.reiniciar();
         reiniciarTemporizadoresNivel();
         reiniciarPosiciones();
         estado = EstadoJuego.LISTO;
         tiempoListo = 2.0;
+        emitir(Evento.INICIO);
     }
 
     private void prepararNivel() {
@@ -67,6 +74,7 @@ public class Juego {
         nivelPendiente = false;
         estado = EstadoJuego.LISTO;
         tiempoListo = 2.0;
+        emitir(Evento.NIVEL);
     }
 
     private void reiniciarTemporizadoresNivel() {
@@ -155,6 +163,7 @@ public class Juego {
         }
         sumarPuntos(puntos);
         puntosComidosNivel++;
+        emitir(power ? Evento.POWER : Evento.PUNTO);
         if (power) {
             asustarFantasmas();
         }
@@ -304,6 +313,7 @@ public class Juego {
         if (dx * dx + dy * dy <= 64.0) {
             sumarPuntos(valorFruta);
             frutaActiva = false;
+            emitir(Evento.FRUTA);
         }
     }
 
@@ -322,6 +332,7 @@ public class Juego {
                 int potencia = Math.min(fantasmasComidos - 1, 3);
                 sumarPuntos(200 * (1 << potencia));
                 fantasma.comido();
+                emitir(Evento.FANTASMA);
             } else if (fantasma.estaPeligroso()) {
                 perderVida();
                 return;
@@ -332,6 +343,7 @@ public class Juego {
     private void perderVida() {
         vidas--;
         tiempoAsustado = 0.0;
+        emitir(Evento.MUERTE);
         if (vidas <= 0) {
             gameOverPendiente = true;
             estado = EstadoJuego.LISTO;
@@ -348,7 +360,21 @@ public class Juego {
         if (!vidaExtraEntregada && puntaje >= Config.PUNTOS_VIDA_EXTRA) {
             vidas++;
             vidaExtraEntregada = true;
+            emitir(Evento.VIDA_EXTRA);
         }
+    }
+
+    private void emitir(Evento evento) {
+        eventos.add(evento);
+    }
+
+    public List<Evento> consumirEventos() {
+        if (eventos.isEmpty()) {
+            return List.of();
+        }
+        List<Evento> copia = new ArrayList<>(eventos);
+        eventos.clear();
+        return copia;
     }
 
     public void setDireccion(Direccion direccion) {
@@ -366,6 +392,7 @@ public class Juego {
     }
 
     public void volverAlMenu() {
+        eventos.clear();
         estado = EstadoJuego.MENU;
     }
 
